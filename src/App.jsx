@@ -2,9 +2,9 @@ import axios from 'axios';
 import { Routes , Route  } from 'react-router';
 import './App.css';
 import { useState,useEffect } from 'react';
-import { HomePage } from './pages/HomePage.jsx';
+import { HomePage } from './pages/home/HomePage.jsx';
 import { CheckoutPage } from './pages/Checkout/CheckoutPage.jsx';
-import { OrdersPage } from './pages/OrdersPage.jsx';
+import { OrdersPage } from './pages/orders/OrdersPage.jsx';
 import { TrackingPage } from './pages/TrackingPage.jsx';
 import { Error } from './pages/Error.jsx';
 
