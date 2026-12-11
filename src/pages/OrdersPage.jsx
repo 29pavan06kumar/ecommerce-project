@@ -4,6 +4,9 @@
   return (
     <>
      <title>Orders</title>
+
+     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
      <Header />
 
     <div className="orders-page">
@@ -52,11 +55,11 @@
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link href="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
 
             <div className="product-image-container">
@@ -80,11 +83,11 @@
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link href="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -131,11 +134,11 @@
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link href="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
