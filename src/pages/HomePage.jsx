@@ -1,14 +1,21 @@
 import axios from 'axios';
+import {useEffect , useState} from 'react';
 import { Header } from '../components/Header.jsx';
 import './HomePage.css';
-import { products } from '../../starting-code/data/products.js';
 
 
 export function HomePage() {
-  axios.get('http://localhost:3000/api/products')
+
+  const [products , setProducts ]=useState([]);
+  
+  
+  useEffect(()=>{
+   axios.get('http://localhost:3000/api/products')
    .then((response)=>{
-       response.data;
-   })
+       setProducts(response.data);
+   });
+  },[]);
+  
   return (
     <>
       <title>Ecommerce Project</title>
