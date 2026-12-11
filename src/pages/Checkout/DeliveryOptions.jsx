@@ -16,7 +16,7 @@ export function DeliveryOptions({deliveryOptions , cartItem}) {
         return (
           <div
             key={deliveryoption.id} className="delivery-option">
-            <input type="radio" checked={deliveryoption.id === cartItem.deliveryoptionId}
+            <input type="radio" defaultChecked={deliveryoption.id === cartItem.deliveryoptionId}
               className="delivery-option-input"
               name={`delivery-option-${cartItem.productId}`} />
             <div>

@@ -1,5 +1,5 @@
 import axios from 'axios';
-
+import { Link } from 'react-router';
 import { useState, useEffect } from 'react';
 import './CheckoutPage.css';
 import { CheckoutHeader } from './CheckoutHeader.jsx';
@@ -36,8 +36,7 @@ export function CheckoutPage({ cart }) {
     <>
       <title>Checkout</title>
 
-      <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-
+     
       <CheckoutHeader />
 
       <div className="checkout-page">

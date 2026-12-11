@@ -6,10 +6,14 @@ export function OrderSummary({cart , deliveryOptions}){
   return (
     <div className="order-summary">
                 {deliveryOptions.length > 0 && cart.map((cartItem) => {
+
+                  console.log('Full cart item:', cartItem);
     
                   const selectdDeliveryOption = deliveryOptions.find((deliveryoption) => {
-                    return deliveryoption.id === cartItem.deliveryOptionsId
+                    return deliveryoption.id === cartItem.deliveryOptionId
                   });
+
+                  
     
                   return (
                     <div
@@ -24,10 +28,10 @@ export function OrderSummary({cart , deliveryOptions}){
     
                         <div className="cart-item-details">
                           <div className="product-name">
-                            {cartItem.product.Name}
+                            {cartItem.product.name}
                           </div>
                           <div className="product-price">
-                            {formatMoney(cartItem.priceCents)}
+                            {formatMoney(cartItem.product.priceCents)}
                           </div>
                           <div className="product-quantity">
                             <span>

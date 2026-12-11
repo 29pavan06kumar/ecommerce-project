@@ -1,5 +1,6 @@
 import axios from 'axios';
 import dayjs from 'dayjs';
+import { Link } from 'react-router';
 import { formatMoney } from '../../utils/money.js';
 import { useState, useEffect , Fragment } from 'react';
 import { Header } from '../../components/Header.jsx';
@@ -12,6 +13,13 @@ export function OrdersPage({ cart }) {
   useEffect(() => {
     axios.get('/api/orders?expand=products')
       .then((response) => {
+
+       
+ 
+  
+   
+
+
         setOrders(response.data)
       })
   }, []);
@@ -30,7 +38,8 @@ export function OrdersPage({ cart }) {
           {orders.map((order) => {
             return (
               <div
-                key={order.id} className="order-container">
+                key={order.id} 
+                className="order-container">
 
                 <div className="order-header">
                   <div className="order-header-left-section">
@@ -51,16 +60,16 @@ export function OrdersPage({ cart }) {
                 </div>
 
                 <div className="order-details-grid">
-                  {order.Products.map((orderProduct) => {
+                  {order.products.map((orderProduct) => {
                     return (
-                      <Fragment key ={orderProduct.id} >
+                      <Fragment key={orderProduct.productId}>
                         <div className="product-image-container">
-                          <img src={orderProduct.image} />
+                          <img src={orderProduct.product.image} />
                         </div>
 
                         <div className="product-details">
                           <div className="product-name">
-                            {orderProduct.name}
+                            {orderProduct.product.name}
                           </div>
                           <div className="product-delivery-date">
                             Arriving on: {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM D')}
@@ -75,7 +84,7 @@ export function OrdersPage({ cart }) {
                         </div>
 
                         <div className="product-actions">
-                          <Link href="/tracking">
+                          <Link to="/tracking">
                             <button className="track-package-button button-secondary">
                               Track package
                             </button>
@@ -84,7 +93,7 @@ export function OrdersPage({ cart }) {
 
 
                       </Fragment>
-                    );
+                    )
                   })};
                   
                 </div>
