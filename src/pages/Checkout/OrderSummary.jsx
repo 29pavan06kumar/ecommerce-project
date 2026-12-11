@@ -2,13 +2,12 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 import { DeliveryOptions } from "./DeliveryOptions";
 
-export function OrderSummary({cart , deliveryOptions}){
+export function OrderSummary({cart , deliveryOptions ,loadCart}){
   return (
     <div className="order-summary">
                 {deliveryOptions.length > 0 && cart.map((cartItem) => {
 
-                  console.log('Full cart item:', cartItem);
-    
+                  
                   const selectdDeliveryOption = deliveryOptions.find((deliveryoption) => {
                     return deliveryoption.id === cartItem.deliveryOptionId
                   });
@@ -46,7 +45,8 @@ export function OrderSummary({cart , deliveryOptions}){
                           </div>
                         </div>
     
-                        <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} />
+                        <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} 
+                        loadCart={loadCart}/>
                       </div>
                     </div>
                   )

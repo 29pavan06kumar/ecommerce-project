@@ -6,7 +6,7 @@ export function ProductsGrid({products,loadCart}) {
   
   
 
-  console.log('ProductsGrid:', typeof loadCart);
+ 
   return (
     <div className="products-grid">
       {products.map((product) => {

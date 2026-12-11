@@ -25,12 +25,12 @@ function App() {
     loadCart();
     },[]);
 
-    console.log('App:', typeof loadCart);
+  
 
   return (
     <Routes>
       <Route index element = {<HomePage cart={cart}  loadCart={loadCart}/>}></Route>
-      <Route path = "checkout" element = {<CheckoutPage  cart={cart} />}></Route>
+      <Route path = "checkout" element = {<CheckoutPage  cart={cart} loadCart={loadCart}  />}></Route>
       <Route path = "orders" element = {<OrdersPage cart={cart} />}></Route>
        <Route path = "tracking" element = {<TrackingPage />}></Route>
 
