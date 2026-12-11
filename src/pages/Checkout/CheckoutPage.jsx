@@ -6,6 +6,8 @@ export function CheckoutPage() {
     <>
       <title>Checkout</title>
 
+      <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
       <CheckoutHeader />
 
       <div className="checkout-page">
